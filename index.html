@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Asmit Singh | Apna AI Banane Ka Safar</title>
+<meta name="description" content="Asmit Singh ki guide — zero se khud ka AI banane ka poora process, step by step.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B1120;
+    --panel:#121A2E;
+    --panel-hover:#16203A;
+    --grid:#1D2A46;
+    --cyan:#4FD1C5;
+    --cyan-dim:#2B7A72;
+    --amber:#F0A868;
+    --text:#E7ECF5;
+    --muted:#8B96AC;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:
+      linear-gradient(var(--grid) 1px, transparent 1px) 0 0/40px 40px,
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0/40px 40px,
+      var(--bg);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+
+  /* HERO */
+  .hero{
+    position:relative;
+    padding:90px 24px 60px;
+    text-align:center;
+    max-width:760px;
+    margin:0 auto;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    letter-spacing:0.15em;
+    color:var(--cyan);
+    text-transform:uppercase;
+    margin-bottom:18px;
+    opacity:0;
+    animation: fadeUp 0.6s ease forwards;
+  }
+  h1{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:clamp(32px, 6vw, 56px);
+    line-height:1.15;
+    letter-spacing:-0.01em;
+    margin-bottom:20px;
+    opacity:0;
+    animation: fadeUp 0.6s ease 0.1s forwards;
+  }
+  h1 span{color:var(--cyan);}
+  .hero p{
+    color:var(--muted);
+    font-size:17px;
+    line-height:1.6;
+    max-width:520px;
+    margin:0 auto;
+    opacity:0;
+    animation: fadeUp 0.6s ease 0.2s forwards;
+  }
+  @keyframes fadeUp{
+    from{opacity:0; transform:translateY(14px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  /* PROGRESS BAR */
+  .progress-wrap{
+    max-width:760px;
+    margin:36px auto 0;
+    padding:0 24px;
+  }
+  .progress-label{
+    display:flex;
+    justify-content:space-between;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--muted);
+    margin-bottom:8px;
+  }
+  .progress-track{
+    height:6px;
+    background:var(--panel);
+    border-radius:3px;
+    overflow:hidden;
+    border:1px solid var(--grid);
+  }
+  .progress-fill{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg, var(--cyan-dim), var(--cyan));
+    box-shadow:0 0 12px var(--cyan);
+    transition:width 0.5s ease;
+  }
+
+  /* SPINE / STEPS */
+  .spine-container{
+    max-width:760px;
+    margin:60px auto 0;
+    padding:0 24px 40px;
+    position:relative;
+  }
+  .spine-line{
+    position:absolute;
+    left:31px;
+    top:0;
+    bottom:60px;
+    width:2px;
+    background:var(--grid);
+  }
+  .spine-line-fill{
+    position:absolute;
+    left:31px;
+    top:0;
+    width:2px;
+    height:0%;
+    background:linear-gradient(var(--cyan-dim), var(--cyan));
+    box-shadow:0 0 8px var(--cyan);
+    transition:height 0.6s ease;
+  }
+
+  .step{
+    position:relative;
+    padding-left:76px;
+    margin-bottom:20px;
+  }
+  .node{
+    position:absolute;
+    left:14px;
+    top:22px;
+    width:36px;
+    height:36px;
+    border-radius:50%;
+    background:var(--panel);
+    border:2px solid var(--grid);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'JetBrains Mono', monospace;
+    font-size:14px;
+    font-weight:700;
+    color:var(--muted);
+    cursor:pointer;
+    z-index:2;
+    transition:all 0.3s ease;
+  }
+  .step.done .node{
+    border-color:var(--cyan);
+    color:var(--cyan);
+    box-shadow:0 0 14px rgba(79,209,197,0.5);
+    background:var(--bg);
+  }
+  .step.done .node::after{
+    content:'✓';
+  }
+  .step.done .node span{display:none;}
+
+  .card{
+    background:var(--panel);
+    border:1px solid var(--grid);
+    border-radius:12px;
+    overflow:hidden;
+    transition:border-color 0.25s ease, background 0.25s ease;
+  }
+  .step.done .card{border-color:var(--cyan-dim);}
+  .card:hover{background:var(--panel-hover);}
+
+  .card-head{
+    padding:20px 22px;
+    cursor:pointer;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+  }
+  .card-head-text h3{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:19px;
+    font-weight:600;
+    margin-bottom:4px;
+  }
+  .card-head-text .meta{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--amber);
+  }
+  .chevron{
+    color:var(--muted);
+    font-size:20px;
+    transition:transform 0.3s ease;
+    flex-shrink:0;
+  }
+  .step.open .chevron{transform:rotate(180deg); color:var(--cyan);}
+
+  .card-body{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height 0.35s ease;
+  }
+  .step.open .card-body{max-height:600px;}
+  .card-body-inner{
+    padding:0 22px 22px;
+  }
+  .card-body-inner ul{
+    list-style:none;
+    margin-bottom:16px;
+  }
+  .card-body-inner li{
+    position:relative;
+    padding-left:20px;
+    margin-bottom:8px;
+    font-size:14.5px;
+    line-height:1.55;
+    color:var(--text);
+  }
+  .card-body-inner li::before{
+    content:'▸';
+    position:absolute;
+    left:0;
+    color:var(--cyan);
+  }
+  .resource{
+    font-size:13px;
+    color:var(--muted);
+    background:var(--bg);
+    border:1px solid var(--grid);
+    border-radius:8px;
+    padding:10px 14px;
+    margin-bottom:14px;
+  }
+  .resource b{color:var(--amber); font-weight:600;}
+
+  .mark-btn{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.03em;
+    background:transparent;
+    border:1px solid var(--cyan-dim);
+    color:var(--cyan);
+    padding:8px 16px;
+    border-radius:6px;
+    cursor:pointer;
+    transition:all 0.2s ease;
+  }
+  .mark-btn:hover{background:rgba(79,209,197,0.1);}
+  .step.done .mark-btn{background:rgba(79,209,197,0.15);}
+
+  /* FINALE */
+  .finale{
+    max-width:760px;
+    margin:20px auto 100px;
+    padding:0 24px;
+    text-align:center;
+  }
+  .finale-card{
+    background:var(--panel);
+    border:1px solid var(--grid);
+    border-radius:16px;
+    padding:44px 28px;
+    position:relative;
+    overflow:hidden;
+  }
+  .finale-card.lit{border-color:var(--cyan);}
+  #network-svg{
+    width:100%;
+    max-width:280px;
+    height:auto;
+    margin:0 auto 20px;
+    display:block;
+  }
+  .net-node{fill:var(--grid); transition:fill 0.5s ease, filter 0.5s ease;}
+  .net-line{stroke:var(--grid); stroke-width:1.5; transition:stroke 0.5s ease;}
+  .lit .net-node{fill:var(--cyan); filter:drop-shadow(0 0 6px var(--cyan));}
+  .lit .net-line{stroke:var(--cyan-dim);}
+  .finale h2{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:24px;
+    margin-bottom:10px;
+  }
+  .finale p{color:var(--muted); font-size:15px; line-height:1.6;}
+
+  footer{
+    text-align:center;
+    padding:24px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    color:var(--muted);
+    opacity:0.6;
+  }
+
+  /* BRAND BAR */
+  .brandbar{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    padding-top:36px;
+    opacity:0;
+    animation: fadeUp 0.6s ease forwards;
+  }
+  .brand-logo{
+    width:38px;
+    height:38px;
+    border-radius:10px;
+    background:var(--panel);
+    border:1.5px solid var(--cyan-dim);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:15px;
+    color:var(--cyan);
+    box-shadow:0 0 14px rgba(79,209,197,0.25);
+  }
+  .brand-name{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    letter-spacing:0.08em;
+    color:var(--muted);
+  }
+  .brand-name b{color:var(--text); font-weight:600;}
+</style>
+</head>
+<body>
+
+<div class="brandbar">
+  <div class="brand-logo">AS</div>
+  <div class="brand-name">by <b>Asmit Singh</b></div>
+</div>
+
+<div class="hero">
+  <div class="eyebrow">// छह चरण · Zero se AI तक</div>
+  <h1>खुद का <span>AI</span> बनाने का सफर</h1>
+  <p>Ek beginner ke liye poora raasta — Python seekhne se lekar apna khud ka chhota AI chalane tak. Har step click karke details dekho, seekh lo to tick kar do.</p>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-label">
+    <span id="progress-text">0 / 6 steps poore</span>
+    <span id="progress-pct">0%</span>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+</div>
+
+<div class="spine-container">
+  <div class="spine-line"></div>
+  <div class="spine-line-fill" id="spine-fill"></div>
+
+  <!-- STEP 1 -->
+  <div class="step" data-step="1">
+    <div class="node" onclick="toggleOpen(1)"><span>1</span></div>
+    <div class="card">
+      <div class="card-head" onclick="toggleOpen(1)">
+        <div class="card-head-text">
+          <h3>Python Seekho</h3>
+          <div class="meta">~4-6 hafte · Foundation</div>
+        </div>
+        <div class="chevron">⌄</div>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <ul>
+            <li>Variables, loops, conditions, functions — basic syntax</li>
+            <li>Lists, dictionaries aur strings ke saath kaam karna</li>
+            <li>Chhote programs banao: calculator, to-do list, number guessing game</li>
+            <li>File handling aur error handling (try/except)</li>
+          </ul>
+          <div class="resource"><b>Resource:</b> YouTube — "Python for Beginners" (CodeWithHarry / Apna College). Free aur Hindi me hai.</div>
+          <button class="mark-btn" onclick="event.stopPropagation(); markDone(1)">Seekh liya ✓ mark karo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="step" data-step="2">
+    <div class="node" onclick="toggleOpen(2)"><span>2</span></div>
+    <div class="card">
+      <div class="card-head" onclick="toggleOpen(2)">
+        <div class="card-head-text">
+          <h3>Data Tools + Thoda Math</h3>
+          <div class="meta">~2-3 hafte · Data Handling</div>
+        </div>
+        <div class="chevron">⌄</div>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <ul>
+            <li>NumPy — numbers aur arrays ke saath fast calculation</li>
+            <li>Pandas — data ko table (rows/columns) me handle karna</li>
+            <li>Matplotlib — graphs aur charts banana</li>
+            <li>Basic Linear Algebra + Probability ka intuition (deep formula yaad karne ki zaroorat nahi)</li>
+          </ul>
+          <div class="resource"><b>Practice:</b> Kisi bhi CSV file (jaise cricket scores ya movie ratings) ko Pandas se load karke chhote sawal poocho — average nikaalo, sort karo, graph banao.</div>
+          <button class="mark-btn" onclick="event.stopPropagation(); markDone(2)">Seekh liya ✓ mark karo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="step" data-step="3">
+    <div class="node" onclick="toggleOpen(3)"><span>3</span></div>
+    <div class="card">
+      <div class="card-head" onclick="toggleOpen(3)">
+        <div class="card-head-text">
+          <h3>Machine Learning Basics</h3>
+          <div class="meta">~3-4 hafte · Pehla real model</div>
+        </div>
+        <div class="chevron">⌄</div>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <ul>
+            <li>Supervised vs Unsupervised learning ka fark samjho</li>
+            <li>Regression (number predict karna) aur Classification (category batana)</li>
+            <li>scikit-learn library se ek chhota model train karo</li>
+            <li>Train/test split aur accuracy check karna</li>
+          </ul>
+          <div class="resource"><b>Chhota project:</b> House price predict karna ya spam email detect karna — scikit-learn ke ready-made datasets se shuru karo.</div>
+          <button class="mark-btn" onclick="event.stopPropagation(); markDone(3)">Seekh liya ✓ mark karo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="step" data-step="4">
+    <div class="node" onclick="toggleOpen(4)"><span>4</span></div>
+    <div class="card">
+      <div class="card-head" onclick="toggleOpen(4)">
+        <div class="card-head-text">
+          <h3>Deep Learning (Neural Networks)</h3>
+          <div class="meta">~4-5 hafte · Advanced samajh</div>
+        </div>
+        <div class="chevron">⌄</div>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <ul>
+            <li>Neuron aur layers ka basic idea — dimaag jaisa structure</li>
+            <li>TensorFlow ya PyTorch framework se hello-world model banao</li>
+            <li>CNN — images pehchaanne ke liye</li>
+            <li>RNN/Transformer — text samajhne ke liye (yahi ChatGPT jaise models ka base hai)</li>
+          </ul>
+          <div class="resource"><b>Tip:</b> Bade model khud train mat karo — bahut GPU/data chahiye. Sirf concept samjho, chhote example try karo.</div>
+          <button class="mark-btn" onclick="event.stopPropagation(); markDone(4)">Seekh liya ✓ mark karo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 5 -->
+  <div class="step" data-step="5">
+    <div class="node" onclick="toggleOpen(5)"><span>5</span></div>
+    <div class="card">
+      <div class="card-head" onclick="toggleOpen(5)">
+        <div class="card-head-text">
+          <h3>Ready-made AI Models Use Karna</h3>
+          <div class="meta">~1-2 hafte · Shortcut jo kaam aata hai</div>
+        </div>
+        <div class="chevron">⌄</div>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <ul>
+            <li>Hugging Face — free pre-trained AI models ka bada collection</li>
+            <li>Chatbot, translation, image-generation jaise models sidha use karo bina khud train kiye</li>
+            <li>API calls seekho (jaise OpenAI ya Anthropic ka API kaise call hota hai)</li>
+            <li>Apne data pe chhota fine-tuning karna (optional, advanced)</li>
+          </ul>
+          <div class="resource"><b>Reality check:</b> Duniya ke 99% chhote developers khud model train nahi karte — wo existing models ko smartly use karte hain. Yehi sabse practical raasta hai.</div>
+          <button class="mark-btn" onclick="event.stopPropagation(); markDone(5)">Seekh liya ✓ mark karo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 6 -->
+  <div class="step" data-step="6">
+    <div class="node" onclick="toggleOpen(6)"><span>6</span></div>
+    <div class="card">
+      <div class="card-head" onclick="toggleOpen(6)">
+        <div class="card-head-text">
+          <h3>Apna AI App Banao aur Deploy Karo</h3>
+          <div class="meta">~2 hafte · Final assembly</div>
+        </div>
+        <div class="chevron">⌄</div>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <ul>
+            <li>Ek chhota interface banao (web page ya simple app) jahan user AI se baat kar sake</li>
+            <li>Hugging Face ya kisi API ko us interface se connect karo</li>
+            <li>Testing karo — galat jawab aaye to prompt ya data theek karo</li>
+            <li>Free hosting pe daalo (jaise Streamlit, Vercel, ya Hugging Face Spaces)</li>
+          </ul>
+          <div class="resource"><b>Badhai:</b> Isi step ke baad tumhara khud ka chalta-firta AI tool duniya ke saamne live hoga.</div>
+          <button class="mark-btn" onclick="event.stopPropagation(); markDone(6)">Seekh liya ✓ mark karo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="finale">
+  <div class="card finale-card" id="finale-card">
+    <svg id="network-svg" viewBox="0 0 280 140">
+      <!-- lines -->
+      <line class="net-line" x1="30" y1="30" x2="140" y2="20"/>
+      <line class="net-line" x1="30" y1="70" x2="140" y2="20"/>
+      <line class="net-line" x1="30" y1="110" x2="140" y2="20"/>
+      <line class="net-line" x1="30" y1="30" x2="140" y2="70"/>
+      <line class="net-line" x1="30" y1="70" x2="140" y2="70"/>
+      <line class="net-line" x1="30" y1="110" x2="140" y2="70"/>
+      <line class="net-line" x1="30" y1="30" x2="140" y2="120"/>
+      <line class="net-line" x1="30" y1="70" x2="140" y2="120"/>
+      <line class="net-line" x1="30" y1="110" x2="140" y2="120"/>
+      <line class="net-line" x1="140" y1="20" x2="250" y2="70"/>
+      <line class="net-line" x1="140" y1="70" x2="250" y2="70"/>
+      <line class="net-line" x1="140" y1="120" x2="250" y2="70"/>
+      <!-- nodes -->
+      <circle class="net-node" cx="30" cy="30" r="7"/>
+      <circle class="net-node" cx="30" cy="70" r="7"/>
+      <circle class="net-node" cx="30" cy="110" r="7"/>
+      <circle class="net-node" cx="140" cy="20" r="7"/>
+      <circle class="net-node" cx="140" cy="70" r="7"/>
+      <circle class="net-node" cx="140" cy="120" r="7"/>
+      <circle class="net-node" cx="250" cy="70" r="9"/>
+    </svg>
+    <h2 id="finale-title">Yahaan tumhara AI roshan hoga</h2>
+    <p id="finale-text">Jaise-jaise steps poore karoge, yeh neural network jaagta jaayega. Sab 6 steps poore karo aur apna AI banane ka safar poora karo.</p>
+  </div>
+</div>
+
+<footer>Asmit Singh · made for a beginner who's just getting started</footer>
+
+<script>
+  const total = 6;
+  const doneSteps = new Set();
+
+  function toggleOpen(n){
+    const step = document.querySelector(`.step[data-step="${n}"]`);
+    const isOpen = step.classList.contains('open');
+    document.querySelectorAll('.step').forEach(s => s.classList.remove('open'));
+    if(!isOpen) step.classList.add('open');
+  }
+
+  function markDone(n){
+    const step = document.querySelector(`.step[data-step="${n}"]`);
+    if(doneSteps.has(n)){
+      doneSteps.delete(n);
+      step.classList.remove('done');
+    } else {
+      doneSteps.add(n);
+      step.classList.add('done');
+    }
+    updateProgress();
+  }
+
+  function updateProgress(){
+    const count = doneSteps.size;
+    const pct = Math.round((count/total)*100);
+    document.getElementById('progress-text').textContent = `${count} / ${total} steps poore`;
+    document.getElementById('progress-pct').textContent = `${pct}%`;
+    document.getElementById('progress-fill').style.width = pct + '%';
+    document.getElementById('spine-fill').style.height = pct + '%';
+
+    const finaleCard = document.getElementById('finale-card');
+    const finaleTitle = document.getElementById('finale-title');
+    const finaleText = document.getElementById('finale-text');
+    if(count === total){
+      finaleCard.classList.add('lit');
+      finaleTitle.textContent = 'Badhai ho! Ab tum apna AI bana sakte ho 🎉';
+      finaleText.textContent = 'Poora raasta tay ho gaya — Python se lekar apna AI deploy karne tak. Ab bas practice karte raho aur naye ideas pe kaam shuru karo.';
+    } else {
+      finaleCard.classList.remove('lit');
+      finaleTitle.textContent = 'Yahaan tumhara AI roshan hoga';
+      finaleText.textContent = 'Jaise-jaise steps poore karoge, yeh neural network jaagta jaayega. Sab 6 steps poore karo aur apna AI banane ka safar poora karo.';
+    }
+  }
+
+  // open first step by default
+  toggleOpen(1);
+</script>
+
+</body>
+</html>
